@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ШТАБ · Консоль управления VIVO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ЛЕВАЯ ПАНЕЛЬ: меню быстрых команд -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="dot"></span> ШТАБ · КОНСОЛЬ
+      <small>управление защитой VIVO</small>
+    </div>
+
+    <div class="search-wrap">
+      <input id="cmdSearch" type="text" placeholder="🔍 поиск команды...">
+    </div>
+
+    <div id="cmdMenu" class="menu"><!-- кнопки генерируются из app.js --></div>
+  </aside>
+
+  <!-- ПРАВАЯ ПАНЕЛЬ: терминал -->
+  <main class="main">
+    <div class="topbar">
+      <div class="tabs">
+        <button class="tab active" data-tab="term">Терминал</button>
+        <button class="tab" data-tab="log">Журнал</button>
+      </div>
+      <div class="actions">
+        <button id="btnClear" class="mini">Очистить</button>
+        <button id="btnExport" class="mini">Экспорт .txt</button>
+      </div>
+    </div>
+
+    <!-- ТЕРМИНАЛ -->
+    <section id="tab-term" class="tab-panel active">
+      <div id="terminal" class="terminal">
+        <div class="line sys">ШТАБ · Консоль управления VIVO готова.</div>
+        <div class="line sys">Выбери команду слева или впиши вручную и нажми Enter.</div>
+        <div class="line sys">Кнопка «▶ Выполнить» — отправляет команду в буфер и в журнал.</div>
+      </div>
+
+      <form id="cmdForm" class="prompt" autocomplete="off">
+        <span class="ps1">root@vivo:~#</span>
+        <input id="cmdInput" type="text" placeholder="впиши команду..." spellcheck="false">
+        <button type="submit" class="run">▶ Выполнить</button>
+      </form>
+
+      <div class="hint">
+        💡 Команда копируется в буфер обмена. Вставь её в SSH-сессию VIVO,
+        а вывод вставь сюда через кнопку «📥 Вставить вывод».
+      </div>
+    </section>
+
+    <!-- ЖУРНАЛ -->
+    <section id="tab-log" class="tab-panel">
+      <div id="log" class="terminal log"></div>
+      <div class="log-actions">
+        <button id="btnPasteOut" class="mini">📥 Вставить вывод</button>
+        <button id="btnClearLog" class="mini">Очистить журнал</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
