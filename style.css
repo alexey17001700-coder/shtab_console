@@ -10,7 +10,7 @@ body{
   font-family:"JetBrains Mono",Consolas,"Courier New",monospace;
   font-size:14px; overflow:hidden;
 }
-.app{display:flex; height:100vh}
+.app{display:flex; height:100vh; height:100dvh; height:var(--app-h,100dvh); overflow:hidden}
 
 /* ---------- SIDEBAR ---------- */
 .sidebar{
