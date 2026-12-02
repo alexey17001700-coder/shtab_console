@@ -197,5 +197,21 @@ document.getElementById("btnExport").onclick = () => {
   a.click();
 };
 
+/* ---------- АВТОПОДСТРОЙКА ПОД ЭКРАН ---------- */
+function fitScreen(){
+  const vv = window.visualViewport;
+  const h = Math.round((vv && vv.height) || window.innerHeight);
+  document.documentElement.style.setProperty("--app-h", h + "px");
+  if (termEl) termEl.scrollTop = termEl.scrollHeight;
+  if (logEl)  logEl.scrollTop  = logEl.scrollHeight;
+}
+window.addEventListener("resize", fitScreen);
+window.addEventListener("orientationchange", () => setTimeout(fitScreen, 150));
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", fitScreen);
+  window.visualViewport.addEventListener("scroll", fitScreen);
+}
+
 /* ---------- СТАРТ ---------- */
 renderMenu();
+fitScreen();
