@@ -9,6 +9,7 @@ body{
   background:var(--bg); color:var(--txt);
   font-family:"JetBrains Mono",Consolas,"Courier New",monospace;
   font-size:14px; overflow:hidden;
+  overscroll-behavior:none; -webkit-text-size-adjust:100%;
 }
 .app{display:flex; height:100vh; height:100dvh; height:var(--app-h,100dvh); overflow:hidden}
 
