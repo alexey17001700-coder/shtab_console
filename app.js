@@ -159,6 +159,7 @@ document.querySelectorAll(".tab").forEach(tab => {
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
     tab.classList.add("active");
     document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+    fitScreen();
   };
 });
 
